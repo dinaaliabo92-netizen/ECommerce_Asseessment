@@ -25,11 +25,23 @@ namespace ECommerce_Asseessment
             app.UseAuthorization();
 
             app.MapStaticAssets();
-            app.MapControllerRoute(
+            
+            app.MapControllerRoute(//genral route
                 name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}")
+                pattern: "{controller=Home}/{action=Index}/{id:int?}")
                 .WithStaticAssets();
+            //controler/action
+            //app.MapControllerRoute(
+            //    name: "Member",
+            //    pattern: "Playr/{action}",
+            //    defaults: new
+            //    {
+            //        Controllers ="Member",
+            //        action="Index"
+            //    }
+            //    );
 
+                
             app.Run();
         }
     }
